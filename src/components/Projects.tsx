@@ -27,7 +27,7 @@ const projects: Project[] = [
     description:
       'BSP/CPaaS platform providing raw WhatsApp Business API access. Direct Meta Cloud API integration — no AI layer, pure messaging infrastructure for developers.',
     techStack: ['Next.js', 'Express', 'Prisma', 'Kubernetes'],
-    demoUrl: 'https://wapicore.io',
+    demoUrl: 'https://wapicore.com.br',
     gradient:
       'radial-gradient(circle at 25% 30%, rgba(16,185,129,0.45), transparent 55%), radial-gradient(circle at 75% 70%, rgba(20,184,166,0.3), transparent 50%), #060d0a',
   },
