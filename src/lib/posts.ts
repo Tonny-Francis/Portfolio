@@ -60,12 +60,13 @@ export async function getPost(slug: string): Promise<Post | null> {
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
-    .use(remarkRehype)
+    // HTML bruto do próprio post passa (ex.: <video>); os posts são escritos por mim, não por terceiros
+    .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypePrettyCode, {
       theme: 'github-dark-dimmed',
       keepBackground: true,
     })
-    .use(rehypeStringify)
+    .use(rehypeStringify, { allowDangerousHtml: true })
     .process(content)
 
   return {
