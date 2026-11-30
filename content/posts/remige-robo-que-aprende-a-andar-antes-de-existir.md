@@ -20,7 +20,7 @@ Duas regras guiaram tudo:
 1. **Não comprar nada antes de saber que anda.** Servo, bateria e placa custam; errar a geometria custa mais.
 2. **Tudo sai de um arquivo só.** Um `params.json` com todas as medidas gera o modelo 3D, as peças para imprimir e o modelo de física. Mudou uma medida, tudo se regenera.
 
-O projeto é aberto: [github.com/Tonny-Francis/remige](https://github.com/Tonny-Francis/remige), código em MIT e hardware em CERN-OHL-P.
+O código e o desenho estão abertos para estudo e uso pessoal em [github.com/Tonny-Francis/remige](https://github.com/Tonny-Francis/remige), mas **não para uso comercial**: o código está sob a PolyForm Noncommercial 1.0.0 e o hardware sob a CC BY-NC-SA 4.0. Dá para estudar, imprimir, montar e modificar; vender o robô, kits ou peças, não, sem autorização.
 
 <video src="/blog/remige/remige_360.mp4" poster="/blog/remige/heroi_3q.jpg" controls loop muted playsinline></video>
 
