@@ -5,9 +5,9 @@ description: "Como estou construindo um pato-droid bípede inteiro em código �
 tags: ["robótica", "mujoco", "reinforcement-learning", "jax", "blender", "hardware"]
 ---
 
-<video src="/blog/remige/remige_andando.mp4" poster="/blog/remige/quadro_andando.jpg" controls loop muted playsinline></video>
+<video src="/blog/remige/remige_potencial.mp4" poster="/blog/remige/quadro_potencial.jpg" controls loop muted playsinline></video>
 
-O robô do vídeo não existe. Nenhuma peça foi comprada, nada foi impresso. Mesmo assim, o que você vê não é animação: é uma rede neural controlando as pernas dele dentro de um simulador de física, com um modelo dos motores de verdade. Os bipes são dele.
+O robô do vídeo não existe. Nenhuma peça foi comprada, nada foi impresso. Mesmo assim, o andar não é animação: é uma rede neural controlando as pernas dele dentro de um simulador de física, com um modelo dos motores de verdade, enquanto o pescoço e a cabeça se mexem pelos próprios servos do modelo. Olhos, antenas e a faixa de luz seguem um roteiro de humores, com as mesmas expressões do firmware do rosto. Os bipes são dele.
 
 Ele se chama **Rémige**. É um pato-droid bípede de 44 cm, e vai ser o corpo da Valentina, a assistente pessoal que roda no meu servidor em casa. Este post é sobre como estou construindo ele do jeito contrário do normal: primeiro o software, a física e o treino; o hardware só quando a simulação disser que vale a pena.
 
@@ -67,6 +67,10 @@ entrada (51): gravidade, giroscópio, comando de velocidade, fase da passada,
 rede:         2 camadas de 256, ELU
 saída (10):   quanto cada servo das pernas sai da pose de pé, a cada 20 ms
 ```
+
+<video src="/blog/remige/remige_andando.mp4" poster="/blog/remige/quadro_andando.jpg" controls loop muted playsinline></video>
+
+*Só a política andando no MuJoCo, sem nada roteirizado: é o que ela faz sozinha a partir do comando de velocidade.*
 
 O treino começou no Mac, com stable-baselines3, por dias. O refino vai para a GPU: o mesmo ambiente reescrito em **MJX** (o MuJoCo em JAX) com o **PPO do Brax**, 4.096 robôs em paralelo. A rodada mais recente fez 176 milhões de passos em uma hora numa NVIDIA L4, a uns 64 mil passos por segundo, por cerca de US$ 1. Somando tudo, são ~480 milhões de passos, o equivalente a mais de 100 dias de robô andando sem parar.
 
